@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Anil Kakkar | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Anil Kakkar – Data & Business Analyst and Developer based in Calgary, Canada." />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --bg-soft: #ffffff;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --accent-strong: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow-soft: 0 18px 35px rgba(15, 23, 42, 0.18);
+      --radius-md: 18px;
+      --radius-lg: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e0f2fe 0, #f5f5f7 45%, #f9fafb 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid var(--accent-soft);
+      box-shadow: 0 8px 18px rgba(15,23,42,0.16);
+      background: #e5e7eb;
+    }
+
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      border-color: var(--border);
+      background: rgba(255,255,255,0.85);
+      color: var(--text-main);
+    }
+
+    nav a.primary-link {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+    }
+
+    nav a.primary-link:hover {
+      background: var(--accent-strong);
+      text-decoration: none;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3.1fr) minmax(0, 2.2fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-text {
+      padding: 26px 26px 22px;
+      background: linear-gradient(135deg, rgba(219, 234, 254, 0.96), rgba(255, 255, 255, 0.98));
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(191, 219, 254, 0.9);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(148,163,184,0.55);
+      margin-bottom: 16px;
+    }
+
+    .hero-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4vw, 38px);
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      color: var(--accent-strong);
+    }
+
+    .hero-subtitle {
+      max-width: 520px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      font-size: 13px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #f9fafb;
+      box-shadow: 0 12px 26px rgba(37,99,235,0.35);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.95);
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .hero-note span {
+      color: var(--accent-strong);
+      font-weight: 500;
+    }
+
+    .hero-media {
+      display: grid;
+      grid-template-rows: 2fr 1.1fr;
+      gap: 14px;
+    }
+
+    .hero-card-main {
+      background: var(--bg-soft);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .hero-photo {
+      width: 88%;
+      max-height: 260px;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px rgba(15,23,42,0.22);
+      position: relative;
+      background: #e5e7eb;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-avatar-floating {
+      position: absolute;
+      bottom: -16px;
+      right: -6px;
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 3px solid #f9fafb;
+      box-shadow: 0 12px 26px rgba(15,23,42,0.32);
+      background: #e5e7eb;
+    }
+
+    .hero-avatar-floating img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-card-text-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-text-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat {
+      padding: 7px 9px;
+      border-radius: 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat strong {
+      font-size: 14px;
+    }
+
+    .hero-card-banner {
+      background: linear-gradient(120deg, #f9fafb, #dbeafe);
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(148,163,184,0.9);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-card-banner-main {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-card-banner-main strong {
+      display: block;
+      font-size: 12px;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .hero-card-banner-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(15,23,42,0.24);
+      border: 2px solid #ffffff;
+      background: #e5e7eb;
+    }
+
+    .hero-card-banner-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .section {
+      margin-top: 10px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 850px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-card-main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-photo {
+        max-height: 220px;
+      }
+    }
+
+    .card {
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 14px 16px 12px;
+      box-shadow: 0 10px 26px rgba(15,23,42,0.08);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card h3 {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill-small {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-avatar">
+          <img src="A1.png" alt="Portrait of Anil Kakkar" />
+        </div>
+        <div>
+          <div class="brand-title">Anil Kakkar</div>
+          <div class="brand-sub">Data & Business Analyst · Developer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html" class="primary-link">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills & Experience</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            Experienced data analyst · Open to opportunities
+          </div>
+          <h1 class="hero-title">
+            I turn <span>data, products & strategy</span><br/>
+            into stories leaders can act on.
+          </h1>
+          <p class="hero-subtitle">
+            I’m Anil Kakkar, a Calgary-based Data & Business Analyst at Super Asia Foods.
+            I specialize in sales planning, data analysis and business strategy – using Power BI,
+            DAX, Python and Excel to build models and dashboards that actually drive decisions.
+          </p>
+          <div class="hero-tags">
+            <span class="hero-tag">Power BI · DAX</span>
+            <span class="hero-tag">Python · SQL</span>
+            <span class="hero-tag">Sales & Trade Analytics</span>
+            <span class="hero-tag">Front-end development</span>
+          </div>
+          <div class="hero-actions">
+            <a href="skills.html" class="btn btn-primary">
+              View skills & charts
+              <span>↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/anil-kakkar-46b292233" target="_blank" rel="noreferrer" class="btn btn-ghost">
+              LinkedIn profile
+            </a>
+          </div>
+          <div class="hero-note">
+            Based in <span>Calgary, Alberta</span> · Data, dashboards & clean design.
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-card-main">
+            <div class="hero-photo-wrap">
+              <div class="hero-photo">
+                <img src="A4.png" alt="Anil in a black suit on orange background" />
+                <div class="hero-avatar-floating">
+                  <img src="A3.png" alt="Black & white portrait of Anil" />
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="hero-card-text-title">Current role</div>
+              <div class="hero-card-text-sub">
+                Experienced Data Analyst at Super Asia Foods, specializing in sales planning,
+                data analysis and business strategy with a strong focus on Power BI and DAX.
+              </div>
+              <div class="mini-metrics">
+                <div class="stat">
+                  <span>Main focus</span>
+                  <strong>Analytics & BI</strong>
+                  <span>Power BI, Excel, Python</span>
+                </div>
+                <div class="stat">
+                  <span>Domains</span>
+                  <strong>FMCG · Retail</strong>
+                  <span>Sales, operations & promos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card-banner">
+            <div class="hero-card-banner-main">
+              <strong>Sales planning excellence</strong>
+              <span>
+                Recently completed MA Sales Planning Excellence certification – sharpening how I connect
+                analytics with real trade strategies and performance.
+              </span>
+            </div>
+            <div class="hero-card-banner-avatar">
+              <img src="A2.png" alt="Portrait of Anil in light suit" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">What you can expect working with me</h2>
+          <p class="section-subtitle">A quick overview before you dive into the full skills page.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Data to decision</h3>
+            <p>
+              I enjoy starting from messy exports – ERP pulls, retail portals, Excel chaos – and
+              turning them into models, dashboards and narratives that leadership can act on.
+            </p>
+            <div class="pill-row">
+              <span class="pill-small">Data modelling</span>
+              <span class="pill-small">Reporting</span>
+              <span class="pill-small">Storytelling</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Tools I live in</h3>
+            <p>
+              Power BI, DAX, Excel, Python, SQL and modern web tools. I’m comfortable
+              switching between technical work and business conversations.
+            </p>
+            <div class="pill-row">
+              <span class="pill-small">Power BI · Excel</span>
+              <span class="pill-small">Python · SQL</span>
+              <span class="pill-small">HTML · CSS · JS</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>How to reach me</h3>
+            <p>
+              Always happy to talk about dashboards, performance reviews or front-end work.
+            </p>
+            <p style="margin-top:6px;">
+              <strong>Email:</strong>
+              <span style="color:var(--text-muted);">anilkakkar7696@gmail.com </span>
+            </p>
+            <p style="margin-top:2px;">
+              <strong>LinkedIn:</strong>
+              <a href="https://www.linkedin.com/in/anil-kakkar-46b292233" target="_blank" rel="noreferrer">
+                linkedin.com/in/anil-kakkar-46b292233
+              </a>
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Anil Kakkar. Portfolio.</div>
+      <div class="footer-links">
+        <a href="about.html">About page →</a>
+        <a href="skills.html">Skills & experience →</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
